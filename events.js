@@ -60,7 +60,7 @@ const BYPS = (() => {
         "2026-08-30": [{ title: "Fight Hunger Food Drive", cat: "activity" }],
         "2026-09-11": [{ title: "10:24 Small Groups", cat: "1024" }], // Oct 11
         "2026-09-18": [{ title: "Joint Worship Night (6:30pm): Contemporary Praise + Small Groups", cat: "event" }], // Oct 18
-        "2026-08-23": [{ title: "SWaT Kick-off", cat: "swat" }], // Sept 23
+        "2026-08-23": [{ title: "SWaT Kick-off", cat: "swat", time: "6:30-8:00pm" }], // Sept 23
         "2026-09-21": [{ title: "Alto Chase & Bonfire (7:30-9:00)", cat: "activity" }], // Oct 21
         "2026-09-28": [{ title: "Fundraiser Fiesta Supper", cat: "activity" }], // Oct 28
         "2026-11-06": [{ title: "Caroling & Christmas Party", cat: "event" }],
@@ -80,7 +80,7 @@ const BYPS = (() => {
             { title: "SWaT Leadership Meeting", cat: "swat" }
         ],
         "2027-04-05": [{ title: "EOY Fun Night: Bowling", cat: "activity" }],
-        "2027-04-08": [{ title: "EOY SWaT Night", cat: "swat" }],
+        "2027-04-08": [{ title: "EOY SWaT Night", cat: "swat", time: "6:30-8:00pm" }],
         "2027-04-16": [{ title: "EOY Celebration Sunday", cat: "event" }]
     };
 
@@ -167,11 +167,11 @@ const BYPS = (() => {
             let label = "SWaT (MS)";
             if (isDecember) label = "SWaT: Christmas Party";
             if (isFebruary) label = "SWaT: Grands Valentines Supper & BINGO";
-            entries.push({ cat: "swat", title: label, theme: swatTheme[key] && swatTheme[key].title });
+            entries.push({ cat: "swat", title: label, theme: swatTheme[key] && swatTheme[key].title, time: "6:30-8:00pm" });
         }
 
         (specificDates[key] || []).forEach(entry => {
-            entries.push(entry.cat === "1024" ? smallGroups() : { cat: entry.cat, title: entry.title });
+            entries.push(entry.cat === "1024" ? smallGroups() : { cat: entry.cat, title: entry.title, time: entry.time });
         });
 
         return entries;

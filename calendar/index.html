@@ -505,7 +505,7 @@
     <h3>How the Recurring Rhythm Works</h3>
     <ul>
       <li>1st &amp; 3rd Sundays: 10:24 Small Groups (7:00-8:30pm)</li>
-      <li>2nd Wednesdays: SWaT (Middle School Night)</li>
+      <li>2nd Wednesdays: SWaT (Middle School Night, 6:30-8:00pm)</li>
       <li>4th Wednesdays: Activity or Fundraiser Night</li>
     </ul>
   </div>
@@ -522,7 +522,8 @@
     const { monthNames, yearPlan } = BYPS;
 
     function tagHtml(entry) {
-        const sub = entry.theme ? `<span class="tag-1024-theme">${entry.theme}</span>` : '';
+        const parts = [entry.theme, entry.time].filter(Boolean);
+        const sub = parts.length ? `<span class="tag-1024-theme">${parts.join(' · ')}</span>` : '';
         const label = entry.cat === 'school' ? `SCH: ${entry.title}` : entry.title;
         return `<span class="day-tag tag-${entry.cat}">${label}${sub}</span>`;
     }

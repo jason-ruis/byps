@@ -165,7 +165,7 @@ const BYPS = (() => {
         // SWaT: 2nd Wednesday
         if (weds[1] === day && !isMay && !isSeptember) {
             let label = "SWaT (MS)";
-            if (isDecember) label = "SWaT: Caroling & Christmas Party";
+            if (isDecember) label = "SWaT: Christmas Party";
             if (isFebruary) label = "SWaT: Grands Valentines Supper & BINGO";
             entries.push({ cat: "swat", title: label, theme: swatTheme[key] && swatTheme[key].title });
         }
